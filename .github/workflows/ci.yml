@@ -9,4 +9,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
+      - run: pip install -e .
       - run: pytest -q
+      - run: python3 verificar.py
