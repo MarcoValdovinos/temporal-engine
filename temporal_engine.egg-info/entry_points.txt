@@ -1,0 +1,2 @@
+[console_scripts]
+temporal = temporal_engine.cli:main

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "temporal-engine"
+version = "1.0.0"
+description = "Motor de tiempo ciclico: multi-calendario + resonancia orbital + trazabilidad"
+requires-python = ">=3.9"
+license = {text = "CC-BY-NC-ND-4.0"}
+
+[project.scripts]
+temporal = "temporal_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["temporal_engine*"]
