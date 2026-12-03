@@ -1,13 +1,16 @@
-import json, hashlib
+import json, hashlib, os
 from temporal_engine.core import analizar_dict
 
-sello = json.load(open("sello.json"))
-data = open(sello["archivo"], "rb").read()
+base = os.path.dirname(os.path.abspath(__file__))
+sello = json.load(open(os.path.join(base, "sello.json")))
+ruta = sello["archivo"]
+if not os.path.isabs(ruta):
+    ruta = os.path.join(base, ruta)
+data = open(ruta, "rb").read()
 sha = hashlib.sha256(data).hexdigest()
 print(f"sha en sello: {sello['sha256']}")
 print(f"sha real   : {sha}")
 print(f"sha coincide: {sha == sello['sha256']}")
-
 calc = analizar_dict(sello["fecha"])
 print(f"JDN sello: {sello['dia_juliano']} | JDN calc: {calc['dia_juliano']} | coincide: {sello['dia_juliano'] == calc['dia_juliano']}")
 print(f"Tzolkin sello: {sello['tzolkin']} | Tzolkin calc: {calc['tzolkin']} | coincide: {sello['tzolkin'] == calc['tzolkin']}")
