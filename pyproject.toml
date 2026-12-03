@@ -7,7 +7,7 @@ name = "temporal-engine"
 version = "1.0.0"
 description = "Motor de tiempo ciclico: multi-calendario + resonancia orbital + trazabilidad"
 requires-python = ">=3.9"
-license = {text = "CC-BY-NC-ND-4.0"}
+license = "CC-BY-NC-ND-4.0"
 
 [project.scripts]
 temporal = "temporal_engine.cli:main"
